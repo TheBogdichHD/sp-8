@@ -1,9 +1,11 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 using WebApp_SignalR2025.Models;
 
 namespace WebApp_SignalR2025.Controllers
 {
+    [Authorize]
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
@@ -15,6 +17,8 @@ namespace WebApp_SignalR2025.Controllers
 
         public IActionResult Index()
         {
+            ViewBag.Username = User.Identity?.Name;
+            ViewBag.AvatarUrl = User.FindFirst("AvatarUrl")?.Value ?? "/images/default-avatar.png";
             return View();
         }
 
