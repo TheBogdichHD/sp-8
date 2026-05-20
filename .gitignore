@@ -1,0 +1,8 @@
+*.vscode
+
+*bin
+*obj
+
+.env
+Data/*.db
+Data/*.db-*
